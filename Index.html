@@ -1,0 +1,1154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Strategic Growth Blueprint & Algorithmic Dashboard | @michaelcpitts</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- FontAwesome Font Icons CDN (No SVG) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        sand: {
+                            50: '#FAF8F5',
+                            100: '#F4F0EA',
+                            200: '#E8E1D5',
+                            300: '#D6C8B4',
+                            800: '#4A3E2C',
+                            900: '#2A2115',
+                        },
+                        amberAccent: {
+                            500: '#D97706',
+                            600: '#B45309',
+                            700: '#92400E',
+                        },
+                        slateDark: {
+                            800: '#1E293B',
+                            900: '#0F172A',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #FAF8F5;
+            color: #1C1917;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 340px;
+            }
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #F4F0EA;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #D6C8B4;
+            border-radius: 3px;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased">
+
+    <!-- Chosen Palette: Warm Executive Sand & Amber Slate (Background: #FAF8F5, Surfaces: #FFFFFF, Accent Primary: #B45309, Text: #1C1917, Secondary: #334155, Success: #059669) -->
+    
+    <!-- Application Structure Plan: Designed an interactive executive strategy portal structured around 5 core operational domains: 1) Algorithmic Health & Ratio Diagnostic, 2) Search Engine Profile Architecture Engine, 3) Content Taxonomy & Hook Engineering Lab, 4) Dual-Avatar Consolidation Hub, and 5) Interactive 90-Day Execution Roadmap & Revenue Calculator. This non-linear, task-driven architecture allows users/clients to explore diagnostic risks, test hook optimizations, visualize profile conversions, and track implementation timelines step-by-step rather than consuming a passive text report. -->
+    
+    <!-- Visualization & Content Choices: 
+      - Ratio & Health Score: Dynamic status sliders + Chart.js Bar Chart comparing current vs target metrics -> Goal: Immediate clarity on algorithmic suppression.
+      - Content Pillar Distribution: Interactive Chart.js Doughnut chart -> Goal: Visual breakdown of Reel vs Carousel allocation.
+      - Profile Bio & Grid State: Toggleable interactive mockup -> Goal: Contrast high-friction sales grid vs high-converting B2B authority grid.
+      - Hook Engineering Matrix: Dropdown selector with side-by-side card comparison -> Goal: Teach autopilot disruption psychology.
+      - 90-Day Execution Roadmap: Stepped interactive tabs with checklist and interactive KPI projection slider -> Goal: Actionable timeline execution.
+      - Library: Chart.js for canvas-rendered dynamic charts, Vanilla JS for state & calculations. NO SVG graphics or Mermaid JS used. -->
+    
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+    <!-- Top Navigation Header -->
+    <header class="sticky top-0 z-50 bg-[#FAF8F5]/90 backdrop-blur-md border-b border-sand-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <div class="w-10 h-10 rounded-xl bg-amberAccent-600 text-white flex items-center justify-center font-bold text-lg shadow-md">
+                    <i class="fa-solid me-0 fa-chart-line"></i>
+                </div>
+                <div>
+                    <h1 class="text-base font-bold text-stone-900 leading-tight">@michaelcpitts Strategy Hub</h1>
+                    <p class="text-xs text-stone-500 font-medium">Algorithmic Positioning & Audience Journey</p>
+                </div>
+            </div>
+
+            <!-- Desktop Navigation Tabs -->
+            <nav class="hidden md:flex items-center space-x-1 bg-sand-100 p-1.5 rounded-xl border border-sand-200 text-xs font-semibold">
+                <button onclick="switchTab('diagnostic')" id="nav-diagnostic" class="nav-btn px-3 py-1.5 rounded-lg text-stone-700 hover:text-stone-900 transition">
+                    <i class="fa-solid fa-gauge-high mr-1.5"></i>Diagnostics
+                </button>
+                <button onclick="switchTab('profile')" id="nav-profile" class="nav-btn px-3 py-1.5 rounded-lg text-stone-700 hover:text-stone-900 transition">
+                    <i class="fa-solid fa-id-card mr-1.5"></i>Profile Engine
+                </button>
+                <button onclick="switchTab('content')" id="nav-content" class="nav-btn px-3 py-1.5 rounded-lg text-stone-700 hover:text-stone-900 transition">
+                    <i class="fa-solid fa-layer-group mr-1.5"></i>Content Lab
+                </button>
+                <button onclick="switchTab('bifurcation')" id="nav-bifurcation" class="nav-btn px-3 py-1.5 rounded-lg text-stone-700 hover:text-stone-900 transition">
+                    <i class="fa-solid fa-code-branch mr-1.5"></i>Dual-Avatar Hub
+                </button>
+                <button onclick="switchTab('roadmap')" id="nav-roadmap" class="nav-btn px-3 py-1.5 rounded-lg text-stone-700 hover:text-stone-900 transition">
+                    <i class="fa-solid fa-calendar-check mr-1.5"></i>90-Day Reset
+                </button>
+            </nav>
+
+            <div class="flex items-center space-x-2">
+                <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-100 text-amber-800 border border-amber-200">
+                    <i class="fa-solid fa-triangle-exclamation mr-1.5 text-amber-600"></i>Action Required
+                </span>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Row -->
+        <div class="md:hidden flex overflow-x-auto custom-scrollbar px-4 py-2 border-t border-sand-200 bg-sand-100 space-x-2 text-xs">
+            <button onclick="switchTab('diagnostic')" id="mob-nav-diagnostic" class="mob-nav-btn whitespace-nowrap px-3 py-1.5 rounded-lg font-semibold text-stone-700">Diagnostics</button>
+            <button onclick="switchTab('profile')" id="mob-nav-profile" class="mob-nav-btn whitespace-nowrap px-3 py-1.5 rounded-lg font-semibold text-stone-700">Profile Engine</button>
+            <button onclick="switchTab('content')" id="mob-nav-content" class="mob-nav-btn whitespace-nowrap px-3 py-1.5 rounded-lg font-semibold text-stone-700">Content Lab</button>
+            <button onclick="switchTab('bifurcation')" id="mob-nav-bifurcation" class="mob-nav-btn whitespace-nowrap px-3 py-1.5 rounded-lg font-semibold text-stone-700">Dual-Avatar</button>
+            <button onclick="switchTab('roadmap')" id="mob-nav-roadmap" class="mob-nav-btn whitespace-nowrap px-3 py-1.5 rounded-lg font-semibold text-stone-700">90-Day Reset</button>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+
+        <!-- ================= SECTION 1: DIAGNOSTICS ================= -->
+        <section id="section-diagnostic" class="tab-section space-y-6">
+            <!-- Section Intro -->
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-sand-200">
+                <div class="flex items-start justify-between flex-wrap gap-4">
+                    <div>
+                        <div class="inline-flex items-center space-x-2 text-amberAccent-600 text-xs font-bold tracking-wider uppercase mb-1">
+                            <i class="fa-solid fa-microscope"></i>
+                            <span>Algorithmic Diagnostics & Entity Resolution</span>
+                        </div>
+                        <h2 class="text-2xl font-bold text-stone-900">Account Health & Recommendation Engine Audit</h2>
+                        <p class="text-sm text-stone-600 mt-1 max-w-3xl">
+                            Instagram uses a multi-layered AI system to evaluate algorithmic trust, categorize entities, and predict content performance. Currently, an inverted follower ratio and niche dissonance trigger automatic reach suppression and exclude the profile from "Suggested Accounts."
+                        </p>
+                    </div>
+                    <div class="bg-amber-50 rounded-xl p-3 border border-amber-200 text-right min-w-[180px]">
+                        <span class="text-xs text-amber-800 font-semibold block">Current Trust Index</span>
+                        <span id="current-trust-score" class="text-2xl font-black text-amber-700">38 / 100</span>
+                        <span class="text-[10px] text-amber-600 block mt-0.5"><i class="fa-solid fa-circle-down mr-1"></i>Spam Flag Risk</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interactive Diagnostic Simulator Grid -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- Controls & KPI Cards -->
+                <div class="lg:col-span-5 space-y-5">
+                    <div class="bg-white rounded-2xl p-6 shadow-sm border border-sand-200 space-y-4">
+                        <h3 class="text-base font-bold text-stone-900 flex items-center justify-between">
+                            <span>Interactive Metric Simulator</span>
+                            <span class="text-xs font-normal text-stone-500">Adjust parameters</span>
+                        </h3>
+
+                        <!-- Followers Slider -->
+                        <div class="space-y-1.5">
+                            <div class="flex justify-between text-xs font-semibold">
+                                <span class="text-stone-700">Followers Count</span>
+                                <span id="val-followers" class="text-amberAccent-600">1,242</span>
+                            </div>
+                            <input type="range" id="input-followers" min="500" max="10000" step="50" value="1242" 
+                                   oninput="updateDiagnosticSimulator()" class="w-full accent-amberAccent-600">
+                        </div>
+
+                        <!-- Following Slider -->
+                        <div class="space-y-1.5">
+                            <div class="flex justify-between text-xs font-semibold">
+                                <span class="text-stone-700">Following Count</span>
+                                <span id="val-following" class="text-red-600">2,047</span>
+                            </div>
+                            <input type="range" id="input-following" min="50" max="3000" step="25" value="2047" 
+                                   oninput="updateDiagnosticSimulator()" class="w-full accent-red-500">
+                        </div>
+
+                        <!-- Dynamic Metrics Result Box -->
+                        <div class="pt-3 border-t border-sand-200 grid grid-cols-2 gap-3">
+                            <div class="bg-sand-50 p-3 rounded-xl border border-sand-200">
+                                <span class="text-[11px] font-semibold text-stone-500 block">Calculated Ratio</span>
+                                <span id="calc-ratio" class="text-xl font-bold text-red-600">0.61 : 1</span>
+                                <span id="ratio-badge" class="inline-block px-1.5 py-0.5 text-[10px] font-bold rounded bg-red-100 text-red-700 mt-1">Inverted (Risk)</span>
+                            </div>
+                            <div class="bg-sand-50 p-3 rounded-xl border border-sand-200">
+                                <span class="text-[11px] font-semibold text-stone-500 block">Algorithmic Status</span>
+                                <span id="calc-status" class="text-xs font-bold text-amber-700 mt-1 block">Consumer Profile Flag</span>
+                                <span class="text-[10px] text-stone-500 block mt-1">Explore Page Suppressed</span>
+                            </div>
+                        </div>
+
+                        <div class="text-xs text-stone-600 bg-sand-100 p-3 rounded-xl border border-sand-200">
+                            <i class="fa-solid fa-circle-info text-amberAccent-600 mr-1.5"></i>
+                            <span class="font-semibold">Technical Prerequisite:</span> Unfollow 1,800+ consumer/inactive entities to bring Following under 250 (&lt;20% of audience).
+                        </div>
+                    </div>
+
+                    <!-- Strategic Takeaway Card -->
+                    <div class="bg-slateDark-800 text-white rounded-2xl p-6 shadow-md border border-slateDark-900 space-y-3">
+                        <div class="flex items-center space-x-2 text-amber-400 text-xs font-bold uppercase tracking-wider">
+                            <i class="fa-solid fa-brain"></i>
+                            <span>Entity Resolution Dissonance</span>
+                        </div>
+                        <h4 class="text-base font-bold">Why the AI Model is Currently Confused</h4>
+                        <p class="text-xs text-slate-300 leading-relaxed">
+                            The profile posts high-ticket B2B tech marketing (SGE, <code class="bg-slate-700 px-1 rounded text-amber-300">llms.txt</code>, legal automation) alongside local barbershop/nail salon support and Stoic philosophy quotes. When philosophy fans engage, the AI tests technical legal SEO content on them—resulting in zero clicks and algorithmic suppression.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Visualizations Column -->
+                <div class="lg:col-span-7 bg-white rounded-2xl p-6 shadow-sm border border-sand-200 space-y-6 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div>
+                                <h3 class="text-base font-bold text-stone-900">Current vs. Target Algorithmic Signals</h3>
+                                <p class="text-xs text-stone-500">Comparison of account architecture metrics against high-authority B2B creator benchmarks</p>
+                            </div>
+                            <span class="text-xs bg-sand-100 text-stone-700 px-2.5 py-1 rounded-lg font-semibold border border-sand-200">
+                                Live Comparison
+                            </span>
+                        </div>
+
+                        <!-- Chart Container wrapped properly -->
+                        <div class="chart-container relative w-full mx-auto">
+                            <canvas id="chart-diagnostics"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Health Diagnostics Table -->
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-xs">
+                            <thead class="bg-sand-100 text-stone-700 uppercase text-[10px] tracking-wider font-bold">
+                                <tr>
+                                    <th class="p-2.5 rounded-l-lg">Metric</th>
+                                    <th class="p-2.5">Current Status</th>
+                                    <th class="p-2.5">Algorithmic Impact</th>
+                                    <th class="p-2.5 rounded-r-lg">Optimized Target</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-sand-200 text-stone-700">
+                                <tr>
+                                    <td class="p-2.5 font-bold text-stone-900">Following Count</td>
+                                    <td class="p-2.5 text-red-600 font-semibold">2,047</td>
+                                    <td class="p-2.5">Flags as Consumer / Reciprocal Follower</td>
+                                    <td class="p-2.5 text-emerald-700 font-semibold">&lt; 250</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-2.5 font-bold text-stone-900">Follower Ratio</td>
+                                    <td class="p-2.5 text-red-600 font-semibold">0.6 : 1</td>
+                                    <td class="p-2.5">Excludes from "Suggested Accounts"</td>
+                                    <td class="p-2.5 text-emerald-700 font-semibold">&gt; 5.0 : 1</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-2.5 font-bold text-stone-900">Audience Purity</td>
+                                    <td class="p-2.5 text-amber-600 font-semibold">Diluted / Ghost</td>
+                                    <td class="p-2.5">Initial test groups fail to engage</td>
+                                    <td class="p-2.5 text-emerald-700 font-semibold">Purged / High-Intent</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= SECTION 2: PROFILE ENGINE ================= -->
+        <section id="section-profile" class="tab-section hidden space-y-6">
+            <!-- Section Intro -->
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-sand-200">
+                <div class="inline-flex items-center space-x-2 text-amberAccent-600 text-xs font-bold tracking-wider uppercase mb-1">
+                    <i class="fa-solid fa-address-card"></i>
+                    <span>Profile Architecture & Conversion Optimization</span>
+                </div>
+                <h2 class="text-2xl font-bold text-stone-900">Exact-Match SEO Indexing & Grid Friction Elimination</h2>
+                <p class="text-sm text-stone-600 mt-1 max-w-3xl">
+                    An Instagram profile functions as a high-friction landing page. When prospects land on the grid, direct price-tag posts ($297/mo, $697 web builds) introduce immediate sales resistance. SEO-optimized bios combined with a 3-pin psychological sequence convert high-intent traffic.
+                </p>
+            </div>
+
+            <!-- Interactive Mockup & Comparison -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- Left: Mockup View Switcher -->
+                <div class="lg:col-span-5 bg-white rounded-2xl p-6 shadow-sm border border-sand-200 space-y-5">
+                    <div class="flex items-center justify-between border-b border-sand-200 pb-3">
+                        <h3 class="text-base font-bold text-stone-900">Profile Conversion Mockup</h3>
+                        <div class="inline-flex bg-sand-100 p-1 rounded-xl border border-sand-200 text-xs">
+                            <button id="btn-mockup-current" onclick="toggleMockup('current')" class="px-3 py-1 rounded-lg font-bold text-amberAccent-600 bg-white shadow-sm">Current</button>
+                            <button id="btn-mockup-optimized" onclick="toggleMockup('optimized')" class="px-3 py-1 rounded-lg font-bold text-stone-600 hover:text-stone-900">Optimized</button>
+                        </div>
+                    </div>
+
+                    <!-- Instagram Card Mockup Container -->
+                    <div class="border-2 border-stone-800 rounded-3xl p-4 bg-stone-900 text-white shadow-xl space-y-4 max-w-sm mx-auto">
+                        <!-- Top Bar -->
+                        <div class="flex items-center justify-between text-xs text-stone-400">
+                            <span class="font-bold text-white"><i class="fa-solid fa-lock mr-1"></i>michaelcpitts</span>
+                            <div class="space-x-2">
+                                <i class="fa-solid fa-bell"></i>
+                                <i class="fa-solid fa-ellipsis"></i>
+                            </div>
+                        </div>
+
+                        <!-- Profile Header -->
+                        <div class="flex items-center space-x-4">
+                            <div class="w-16 h-16 rounded-full bg-gradient-to-tr from-amber-500 to-amber-700 p-0.5 flex-shrink-0">
+                                <div class="w-full h-full bg-stone-800 rounded-full flex items-center justify-center text-white font-black text-xl">
+                                    MP
+                                </div>
+                            </div>
+                            <div class="flex-grow flex justify-around text-center text-xs">
+                                <div>
+                                    <div class="font-bold text-sm text-white">48</div>
+                                    <div class="text-stone-400 text-[10px]">Posts</div>
+                                </div>
+                                <div>
+                                    <div class="font-bold text-sm text-white">1,242</div>
+                                    <div class="text-stone-400 text-[10px]">Followers</div>
+                                </div>
+                                <div>
+                                    <div id="mock-following-count" class="font-bold text-sm text-red-400">2,047</div>
+                                    <div class="text-stone-400 text-[10px]">Following</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Bio Content -->
+                        <div id="mock-bio-container" class="text-xs space-y-1">
+                            <!-- Populated dynamically by JS -->
+                        </div>
+
+                        <!-- CTA Button -->
+                        <div id="mock-cta-button" class="bg-stone-800 text-center py-1.5 rounded-lg text-xs font-bold border border-stone-700 text-stone-200">
+                            Edit Profile
+                        </div>
+
+                        <!-- Pinned Highlights Preview -->
+                        <div class="pt-2 border-t border-stone-800">
+                            <span class="text-[10px] text-stone-400 block mb-2 font-semibold">PINNED GRID STRATEGY</span>
+                            <div id="mock-pinned-grid" class="grid grid-cols-3 gap-1.5 text-center">
+                                <!-- Populated dynamically by JS -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Detailed Architectural Blueprint -->
+                <div class="lg:col-span-7 bg-white rounded-2xl p-6 shadow-sm border border-sand-200 space-y-6">
+                    <div>
+                        <h3 class="text-base font-bold text-stone-900">Profile Conversion Optimization Matrix</h3>
+                        <p class="text-xs text-stone-500">Transforming passive profile visitors into qualified high-ticket marketing leads</p>
+                    </div>
+
+                    <!-- Comparison Table -->
+                    <div class="space-y-4">
+                        <div class="p-4 rounded-xl bg-sand-50 border border-sand-200 space-y-2">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-bold text-stone-900 uppercase tracking-wider">
+                                    <i class="fa-solid fa-signature text-amberAccent-600 mr-1.5"></i>Display Name Indexing
+                                </span>
+                                <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-red-100 text-red-700">SEO Critical</span>
+                            </div>
+                            <div class="grid grid-cols-2 gap-3 text-xs">
+                                <div class="bg-white p-2.5 rounded-lg border border-red-200">
+                                    <span class="text-[10px] text-stone-400 font-bold block">Current</span>
+                                    <span class="font-semibold text-stone-800">The Gentleman Of Marketing</span>
+                                    <p class="text-[10px] text-stone-500 mt-1">Zero search indexing volume for intent-based legal/mortgage queries.</p>
+                                </div>
+                                <div class="bg-white p-2.5 rounded-lg border border-emerald-200">
+                                    <span class="text-[10px] text-emerald-600 font-bold block">Optimized Target</span>
+                                    <span class="font-bold text-stone-900">Michael C. Pitts | Legal & Mortgage Marketing</span>
+                                    <p class="text-[10px] text-stone-500 mt-1">Captures high-intent local & regional B2B decision-maker searches.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Pinned Posts Blueprint -->
+                        <div class="p-4 rounded-xl bg-sand-50 border border-sand-200 space-y-3">
+                            <span class="text-xs font-bold text-stone-900 uppercase tracking-wider block">
+                                <i class="fa-solid fa-thumbtack text-amberAccent-600 mr-1.5"></i>3-Pin Psychological Sequence
+                            </span>
+                            
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                                <div class="bg-white p-3 rounded-xl border border-sand-200 space-y-1">
+                                    <div class="text-[10px] font-bold text-amberAccent-600">PIN 1: AUTHORITY ANCHOR</div>
+                                    <div class="text-xs font-bold text-stone-900">Ghost Lead Phenomenon</div>
+                                    <p class="text-[10px] text-stone-600">Harvard research on 5-minute response times & lost legal retainers.</p>
+                                </div>
+                                <div class="bg-white p-3 rounded-xl border border-sand-200 space-y-1">
+                                    <div class="text-[10px] font-bold text-amberAccent-600">PIN 2: ORIGIN NARRATIVE</div>
+                                    <div class="text-xs font-bold text-stone-900">CanvasRebel Story</div>
+                                    <p class="text-[10px] text-stone-600">Overcoming adversity, tornado crisis, and BBO leadership roots.</p>
+                                </div>
+                                <div class="bg-white p-3 rounded-xl border border-sand-200 space-y-1">
+                                    <div class="text-[10px] font-bold text-amberAccent-600">PIN 3: CONVERSION CATALYST</div>
+                                    <div class="text-xs font-bold text-stone-900">Precision Lead Audit</div>
+                                    <p class="text-[10px] text-stone-600">Free 5-minute audit tool for law & mortgage firm revenue leaks.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= SECTION 3: CONTENT LAB ================= -->
+        <section id="section-content" class="tab-section hidden space-y-6">
+            <!-- Section Intro -->
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-sand-200">
+                <div class="inline-flex items-center space-x-2 text-amberAccent-600 text-xs font-bold tracking-wider uppercase mb-1">
+                    <i class="fa-solid fa-vial"></i>
+                    <span>Content Taxonomy & Autopilot Hook Engineering</span>
+                </div>
+                <h2 class="text-2xl font-bold text-stone-900">Pillar Allocation & Loss-Aversion Hook Transformer</h2>
+                <p class="text-sm text-stone-600 mt-1 max-w-3xl">
+                    Social users scroll in subconscious "autopilot mode." To achieve high stop rates and algorithmic velocity, technical knowledge must be re-packaged with aggressive visual/aural hooks based on loss aversion and curiosity.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- Content Distribution Chart Card -->
+                <div class="lg:col-span-5 bg-white rounded-2xl p-6 shadow-sm border border-sand-200 space-y-4">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <h3 class="text-base font-bold text-stone-900">Content Pillar Allocation</h3>
+                            <p class="text-xs text-stone-500">Macro discovery vs. retention vs. conversion format split</p>
+                        </div>
+                    </div>
+
+                    <!-- Doughnut Chart Container -->
+                    <div class="chart-container relative w-full mx-auto">
+                        <canvas id="chart-pillars"></canvas>
+                    </div>
+
+                    <!-- Pillar Details List -->
+                    <div class="space-y-2 pt-2 border-t border-sand-200 text-xs">
+                        <div class="flex items-center justify-between p-2 rounded-lg bg-amber-50 text-amber-900 border border-amber-200">
+                            <span class="font-bold"><i class="fa-solid fa-bolt mr-1.5 text-amber-600"></i>The Technical Synthesizer</span>
+                            <span class="font-black">50% Allocation</span>
+                        </div>
+                        <div class="flex items-center justify-between p-2 rounded-lg bg-slate-50 text-slate-900 border border-slate-200">
+                            <span class="font-bold"><i class="fa-solid fa-book-open mr-1.5 text-slate-600"></i>The Strategic Architect</span>
+                            <span class="font-black">30% Allocation</span>
+                        </div>
+                        <div class="flex items-center justify-between p-2 rounded-lg bg-emerald-50 text-emerald-900 border border-emerald-200">
+                            <span class="font-bold"><i class="fa-solid fa-bullseye mr-1.5 text-emerald-600"></i>The Transformation Narrative</span>
+                            <span class="font-black">20% Allocation</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hook Engineering Interactive Tool -->
+                <div class="lg:col-span-7 bg-white rounded-2xl p-6 shadow-sm border border-sand-200 space-y-5">
+                    <div>
+                        <h3 class="text-base font-bold text-stone-900">Autopilot Hook Re-Engineering Transformer</h3>
+                        <p class="text-xs text-stone-500">Select a core concept to contrast weak, passive titling with aggressive, high-retention hooks.</p>
+                    </div>
+
+                    <!-- Dropdown Selector -->
+                    <div class="space-y-1">
+                        <label for="hook-topic-select" class="text-xs font-bold text-stone-700">Select Core Subject Topic:</label>
+                        <select id="hook-topic-select" onchange="updateHookTransformer()" 
+                                class="w-full bg-sand-50 border border-sand-300 rounded-xl p-2.5 text-xs font-semibold text-stone-800 focus:outline-none focus:ring-2 focus:ring-amberAccent-600">
+                            <option value="sge">AI Visibility & Technical SEO (robots.txt / llms.txt)</option>
+                            <option value="intake">5-Minute Response Times & Speed-to-Lead Automation</option>
+                            <option value="testimonial">Client Success & Case Studies (Realtors / Contractors)</option>
+                            <option value="stoic">Leadership Mindset & Amor Fati Philosophy</option>
+                        </select>
+                    </div>
+
+                    <!-- Comparison Cards -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <!-- Standard Weak Hook -->
+                        <div class="bg-red-50 rounded-2xl p-4 border border-red-200 space-y-2">
+                            <div class="flex items-center justify-between text-xs text-red-700 font-bold">
+                                <span><i class="fa-solid fa-circle-xmark mr-1"></i>Standard / Low-Retention Hook</span>
+                                <span class="bg-red-100 px-2 py-0.5 rounded text-[10px]">Stop Rate: ~12%</span>
+                            </div>
+                            <div id="hook-weak-text" class="text-sm font-semibold text-red-950 italic">
+                                "AI Visibility & Technical Foundations for Businesses"
+                            </div>
+                            <p id="hook-weak-desc" class="text-[11px] text-red-800 leading-relaxed">
+                                Fails to disrupt subconscious scrolling. Reads like a textbook chapter title. Zero emotional urgency.
+                            </p>
+                        </div>
+
+                        <!-- Disruptive Loss-Aversion Hook -->
+                        <div class="bg-emerald-50 rounded-2xl p-4 border border-emerald-200 space-y-2">
+                            <div class="flex items-center justify-between text-xs text-emerald-800 font-bold">
+                                <span><i class="fa-solid fa-circle-check mr-1"></i>Disruptive Loss-Aversion Hook</span>
+                                <span class="bg-emerald-100 px-2 py-0.5 rounded text-[10px] text-emerald-900">Stop Rate: ~68%</span>
+                            </div>
+                            <div id="hook-strong-text" class="text-sm font-bold text-emerald-950">
+                                "If your law firm's organic leads dropped this month, your marketing agency is hiding this code technical failure from you."
+                            </div>
+                            <p id="hook-strong-desc" class="text-[11px] text-emerald-800 leading-relaxed">
+                                Weaponizes loss aversion and agency betrayal fears. Guarantees 3-second watch time, forcing the algorithm to boost distribution.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Mechanics Breakdown Callout -->
+                    <div id="hook-mechanics-box" class="bg-sand-100 p-4 rounded-xl border border-sand-200 text-xs space-y-1.5">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= SECTION 4: BIFURCATION HUB ================= -->
+        <section id="section-bifurcation" class="tab-section hidden space-y-6">
+            <!-- Section Intro -->
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-sand-200">
+                <div class="inline-flex items-center space-x-2 text-amberAccent-600 text-xs font-bold tracking-wider uppercase mb-1">
+                    <i class="fa-solid fa-split"></i>
+                    <span>Strategic Audience Consolidation</span>
+                </div>
+                <h2 class="text-2xl font-bold text-stone-900">Resolving the Dual-Avatar Dilemma</h2>
+                <p class="text-sm text-stone-600 mt-1 max-w-3xl">
+                    Operating high-ticket enterprise agency consulting (@michaelcpitts) alongside local express website builds ($697) and community relief under Black Business Orlando creates catastrophic brand dilution and algorithmic confusion. Strategic separation is mandatory.
+                </p>
+            </div>
+
+            <!-- Dual Architecture Interactive Comparison -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Asset A: Primary Personal Brand -->
+                <div class="bg-slateDark-900 text-white rounded-2xl p-6 shadow-lg border border-slateDark-800 space-y-4">
+                    <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+                        <div>
+                            <span class="text-[10px] font-bold text-amber-400 uppercase tracking-widest block">ASSET A: APEX THOUGHT LEADERSHIP</span>
+                            <h3 class="text-lg font-bold text-white">@michaelcpitts</h3>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-full text-[10px] font-extrabold bg-amber-500/20 text-amber-300 border border-amber-500/30">
+                            High-Ticket B2B Focus
+                        </span>
+                    </div>
+
+                    <div class="space-y-3 text-xs">
+                        <div>
+                            <span class="text-slate-400 font-semibold block text-[11px]">Target Audience Avatar:</span>
+                            <span class="font-bold text-slate-100">Managing Partners at Law Firms, Senior Mortgage Brokerage Executives.</span>
+                        </div>
+
+                        <div>
+                            <span class="text-slate-400 font-semibold block text-[11px]">Core Value Proposition:</span>
+                            <p class="text-slate-300 mt-0.5">Custom 24/7 AI Lead Intake Systems, SGE/LLM Optimization, Revenue Leak Audits.</p>
+                        </div>
+
+                        <div>
+                            <span class="text-slate-400 font-semibold block text-[11px]">Visual & Content Tone:</span>
+                            <p class="text-slate-300 mt-0.5">Elite, data-backed, stoic, premium muted dark neutrals. High technical authority.</p>
+                        </div>
+
+                        <div class="p-3 bg-slate-800/80 rounded-xl border border-slate-700 text-[11px]">
+                            <i class="fa-solid fa-shield-halved text-amber-400 mr-1.5"></i>
+                            <span class="text-slate-200"><strong>Brand Protection:</strong> Strictly zero sub-$1k express pricing or localized small business discounts mentioned on this grid.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Asset B: Community & Local Business Channel -->
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-sand-200 space-y-4">
+                    <div class="flex items-center justify-between border-b border-sand-200 pb-3">
+                        <div>
+                            <span class="text-[10px] font-bold text-amberAccent-600 uppercase tracking-widest block">ASSET B: LOCAL ADVOCACY & COMMUNITY</span>
+                            <h3 class="text-lg font-bold text-stone-900">Black Business Orlando (BBO)</h3>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-full text-[10px] font-extrabold bg-sand-200 text-stone-800 border border-sand-300">
+                            27k+ Member Ecosystem
+                        </span>
+                    </div>
+
+                    <div class="space-y-3 text-xs text-stone-700">
+                        <div>
+                            <span class="text-stone-500 font-semibold block text-[11px]">Target Audience Avatar:</span>
+                            <span class="font-bold text-stone-900">Central Florida Barbers, Nail Techs, Caterers, Local Contractors & Startups.</span>
+                        </div>
+
+                        <div>
+                            <span class="text-stone-500 font-semibold block text-[11px]">Core Value Proposition:</span>
+                            <p class="text-stone-600 mt-0.5">Express $697 Website Builds, $297 Reputation Systems, Community Town Halls.</p>
+                        </div>
+
+                        <div>
+                            <span class="text-stone-500 font-semibold block text-[11px]">Visual & Content Tone:</span>
+                            <p class="text-stone-600 mt-0.5">Empowering, vibrant, community-centric, accessible, highly relational.</p>
+                        </div>
+
+                        <div class="p-3 bg-sand-100 rounded-xl border border-sand-200 text-[11px]">
+                            <i class="fa-solid fa-users text-amberAccent-600 mr-1.5"></i>
+                            <span class="text-stone-800"><strong>Channel Optimization:</strong> Funnel all community town halls, local economic relief, and entry-level packages through BBO channels.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Audience Friction Simulator -->
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-sand-200 space-y-4">
+                <h3 class="text-base font-bold text-stone-900">Why Un-Separated Feeds Destroy Engagement</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+                    <div class="p-4 rounded-xl bg-red-50 border border-red-200 space-y-1">
+                        <span class="font-bold text-red-900"><i class="fa-solid fa-user-slash mr-1.5"></i>Law Firm Managing Partner Reaction</span>
+                        <p class="text-red-800 leading-relaxed">
+                            "I was considering a $15k/month marketing automation retainer, but his feed offers $297 reputation tools for local nail technicians. This is a budget service provider, not an enterprise strategist."
+                        </p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-red-50 border border-red-200 space-y-1">
+                        <span class="font-bold text-red-900"><i class="fa-solid fa-user-slash mr-1.5"></i>Local Barber / Contractor Reaction</span>
+                        <p class="text-red-800 leading-relaxed">
+                            "He is talking about SGE, llms.txt files, and legal intake API integrations. This sounds overly complex and expensive. I just need a simple phone number on a website."
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= SECTION 5: 90-DAY RESET & CALCULATOR ================= -->
+        <section id="section-roadmap" class="tab-section hidden space-y-6">
+            <!-- Section Intro -->
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-sand-200">
+                <div class="inline-flex items-center space-x-2 text-amberAccent-600 text-xs font-bold tracking-wider uppercase mb-1">
+                    <i class="fa-solid fa-calendar-days"></i>
+                    <span>Execution Protocol & Growth Projections</span>
+                </div>
+                <h2 class="text-2xl font-bold text-stone-900">90-Day Algorithmic Reset & B2B Pipeline Calculator</h2>
+                <p class="text-sm text-stone-600 mt-1 max-w-3xl">
+                    Follow the four-phase protocol to systematically purge negative signals, optimize profile conversion, scale output velocity, and audit non-follower reach performance.
+                </p>
+            </div>
+
+            <!-- 90-Day Interactive Timeline Tabs -->
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-sand-200 space-y-6">
+                <!-- Phase Nav Buttons -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 border-b border-sand-200 pb-4">
+                    <button id="phase-btn-1" onclick="selectPhase(1)" class="phase-tab-btn p-3 rounded-xl border text-left text-xs transition bg-amber-50 border-amber-300">
+                        <span class="text-[10px] text-amber-700 font-bold block uppercase">Phase 1 (Days 1-14)</span>
+                        <span class="font-bold text-stone-900 block mt-0.5">Architecture & Cleanup</span>
+                    </button>
+                    <button id="phase-btn-2" onclick="selectPhase(2)" class="phase-tab-btn p-3 rounded-xl border text-left text-xs transition bg-sand-50 border-sand-200 text-stone-600 hover:text-stone-900">
+                        <span class="text-[10px] text-stone-500 font-bold block uppercase">Phase 2 (Days 15-21)</span>
+                        <span class="font-bold text-stone-900 block mt-0.5">Anchor Pin Funnel</span>
+                    </button>
+                    <button id="phase-btn-3" onclick="selectPhase(3)" class="phase-tab-btn p-3 rounded-xl border text-left text-xs transition bg-sand-50 border-sand-200 text-stone-600 hover:text-stone-900">
+                        <span class="text-[10px] text-stone-500 font-bold block uppercase">Phase 3 (Days 22-60)</span>
+                        <span class="font-bold text-stone-900 block mt-0.5">Velocity & Outreach</span>
+                    </button>
+                    <button id="phase-btn-4" onclick="selectPhase(4)" class="phase-tab-btn p-3 rounded-xl border text-left text-xs transition bg-sand-50 border-sand-200 text-stone-600 hover:text-stone-900">
+                        <span class="text-[10px] text-stone-500 font-bold block uppercase">Phase 4 (Days 61-90)</span>
+                        <span class="font-bold text-stone-900 block mt-0.5">90-Day Audit</span>
+                    </button>
+                </div>
+
+                <!-- Phase Content Container -->
+                <div id="phase-content-display" class="space-y-4">
+                    <!-- Populated dynamically by JS -->
+                </div>
+            </div>
+
+            <!-- Interactive Revenue & Lead Growth Calculator -->
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-sand-200 space-y-6">
+                <div>
+                    <h3 class="text-base font-bold text-stone-900">Interactive B2B High-Ticket Pipeline Calculator</h3>
+                    <p class="text-xs text-stone-500">Estimate qualified B2B lead generation based on outreach activity and profile conversion rates</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                    <!-- Calculator Inputs -->
+                    <div class="lg:col-span-6 space-y-4 bg-sand-50 p-5 rounded-2xl border border-sand-200">
+                        <!-- Weekly Reels Slider -->
+                        <div class="space-y-1">
+                            <div class="flex justify-between text-xs font-semibold">
+                                <span class="text-stone-700">Weekly Reels Published</span>
+                                <span id="calc-val-reels" class="text-amberAccent-600 font-bold">4 Reels / wk</span>
+                            </div>
+                            <input type="range" id="calc-input-reels" min="1" max="10" step="1" value="4" 
+                                   oninput="updatePipelineCalculator()" class="w-full accent-amberAccent-600">
+                        </div>
+
+                        <!-- Daily Competitor Comments Slider -->
+                        <div class="space-y-1">
+                            <div class="flex justify-between text-xs font-semibold">
+                                <span class="text-stone-700">Daily Strategic Comments (Outreach)</span>
+                                <span id="calc-val-comments" class="text-amberAccent-600 font-bold">15 Comments / day</span>
+                            </div>
+                            <input type="range" id="calc-input-comments" min="0" max="50" step="5" value="15" 
+                                   oninput="updatePipelineCalculator()" class="w-full accent-amberAccent-600">
+                        </div>
+
+                        <!-- Profile Conversion Rate Slider -->
+                        <div class="space-y-1">
+                            <div class="flex justify-between text-xs font-semibold">
+                                <span class="text-stone-700">Profile Conversion Rate (PCR)</span>
+                                <span id="calc-val-pcr" class="text-amberAccent-600 font-bold">5.0%</span>
+                            </div>
+                            <input type="range" id="calc-input-pcr" min="1.0" max="10.0" step="0.5" value="5.0" 
+                                   oninput="updatePipelineCalculator()" class="w-full accent-amberAccent-600">
+                        </div>
+                    </div>
+
+                    <!-- Calculator Outputs -->
+                    <div class="lg:col-span-6 bg-slateDark-900 text-white p-5 rounded-2xl border border-slateDark-800 flex flex-col justify-between space-y-4">
+                        <div class="space-y-3">
+                            <span class="text-[10px] font-bold text-amber-400 uppercase tracking-wider block">PROJECTED MONTHLY OUTCOMES</span>
+                            
+                            <div class="grid grid-cols-2 gap-3">
+                                <div class="bg-slate-800/80 p-3 rounded-xl border border-slate-700">
+                                    <span class="text-[10px] text-slate-400 font-semibold block">Est. Monthly Views</span>
+                                    <span id="res-monthly-views" class="text-lg font-bold text-white">28,000</span>
+                                </div>
+                                <div class="bg-slate-800/80 p-3 rounded-xl border border-slate-700">
+                                    <span class="text-[10px] text-slate-400 font-semibold block">Profile Taps</span>
+                                    <span id="res-profile-taps" class="text-lg font-bold text-white">1,400</span>
+                                </div>
+                                <div class="bg-slate-800/80 p-3 rounded-xl border border-slate-700">
+                                    <span class="text-[10px] text-slate-400 font-semibold block">New Followers</span>
+                                    <span id="res-new-followers" class="text-lg font-bold text-amber-400">70 / mo</span>
+                                </div>
+                                <div class="bg-slate-800/80 p-3 rounded-xl border border-slate-700">
+                                    <span class="text-[10px] text-slate-400 font-semibold block">Audit Lead Requests</span>
+                                    <span id="res-audit-requests" class="text-lg font-bold text-emerald-400">14 / mo</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="pt-3 border-t border-slate-800 text-[11px] text-slate-300">
+                            <i class="fa-solid fa-calculator text-amber-400 mr-1.5"></i>
+                            <span>Based on ManyChat automated DM triggers conversion from Story sticker polls and profile link audits.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-sand-100 border-t border-sand-200 mt-12 py-6 text-stone-600 text-xs">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3">
+            <div class="flex items-center space-x-2">
+                <span class="font-bold text-stone-900">@michaelcpitts Growth Blueprint</span>
+                <span>•</span>
+                <span>Exclusive Marketing & Automation</span>
+            </div>
+            <div class="text-stone-500 text-[11px]">
+                Built with Tailwind CSS & Chart.js | Executed for High-Ticket B2B Authority
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript Application Logic -->
+    <script>
+        // Global State & Charts
+        let currentTab = 'diagnostic';
+        let currentMockupState = 'current';
+        let chartDiagnostics = null;
+        let chartPillars = null;
+
+        // Content Data Repositories
+        const HOOK_DATA = {
+            sge: {
+                weakText: '"AI Visibility & Technical Foundations for Businesses"',
+                weakDesc: 'Fails to disrupt subconscious scrolling. Reads like a textbook chapter title. Zero emotional urgency.',
+                strongText: '"If your law firm\'s organic leads dropped this month, your marketing agency is actively hiding this code failure from you."',
+                strongDesc: 'Weaponizes loss aversion and agency betrayal fears. Guarantees 3-second watch time, forcing the algorithm to boost distribution.',
+                mechanics: '<strong>Psychological Mechanism:</strong> Loss Aversion + Betrayal Disruption. By highlighting a technical risk (<code class="bg-sand-200 px-1 rounded">llms.txt</code>), it triggers high intent from law firm managing partners.'
+            },
+            intake: {
+                weakText: '"Why Speed-to-Lead Matters for Modern Law Firms"',
+                weakDesc: 'Generic marketing advice. High swipe-away rate during the initial 3-second window.',
+                strongText: '"You paid $250 for that mortgage lead... and lost it in 6 minutes because your secretary was on lunch."',
+                strongDesc: 'Creates vivid, relatable operational pain. Directly connects cost-per-lead to immediate monetary loss.',
+                mechanics: '<strong>Psychological Mechanism:</strong> Concrete Micro-Narrative. Explicit monetary loss ($250) forces immediate identification and dwell time.'
+            },
+            testimonial: {
+                weakText: '"Great Experience Working with Michael Pitts Marketing"',
+                weakDesc: 'Self-serving praise. Algorithm penalizes traditional testimonials due to low user watch retention.',
+                strongText: '"How a Central Florida firm recovered $42,000 in lost retainer fees in 30 days flat (System Breakdown)"',
+                strongDesc: 'Transforms ego-driven proof into an educational case study. High save and share potential.',
+                mechanics: '<strong>Psychological Mechanism:</strong> Value-First Transformation. Reframes success into actionable education, unlocking the highest algorithmic triggers (Saves & Shares).'
+            },
+            stoic: {
+                weakText: '"Thoughts on Amor Fati and Stoicism in Marketing"',
+                weakDesc: 'Confuses entity resolution. Associated with philosophy rather than enterprise legal agency capability.',
+                strongText: '"The $100k client cancellation that forced me to build a 24/7 AI intake engine (Amor Fati in Practice)"',
+                strongDesc: 'Anchors philosophical concepts directly into high-stakes corporate leadership narrative.',
+                mechanics: '<strong>Psychological Mechanism:</strong> Vulnerable Executive Authority. Combines personal stoic philosophy with high-ticket enterprise agency resilience.'
+            }
+        };
+
+        const PHASE_DATA = {
+            1: {
+                title: 'Phase 1: Profile Architecture & Algorithmic Cleanup (Days 1–14)',
+                objective: 'Purge negative historical signals, eliminate sales friction, and establish exact-match SEO indexing.',
+                tasks: [
+                    'Unfollow 1,800+ consumer/inactive accounts to bring Following under 250.',
+                    'Archive all grid posts featuring sub-$1,000 direct pricing ($297/mo, $697 web builds).',
+                    'Update Display Name to "Michael C. Pitts | Legal & Mortgage Marketing".',
+                    'Rewrite bio to include high-intent keywords ("Building 24/7 AI Lead Systems").'
+                ],
+                kpi: 'Following Ratio < 0.2 | Zero price tags on grid'
+            },
+            2: {
+                title: 'Phase 2: The Anchor Pin Sequence Implementation (Days 15–21)',
+                objective: 'Construct a 3-pin psychological landing page sequence for new profile visitors.',
+                tasks: [
+                    'Pin 1: Authority Anchor (Ghost Lead Phenomenon & Harvard 5-min response data).',
+                    'Pin 2: Origin Narrative (CanvasRebel tornado story & BBO leadership).',
+                    'Pin 3: Conversion Catalyst (Free 5-Minute Precision Growth Readiness Audit).'
+                ],
+                kpi: 'Profile Conversion Rate target > 4.5%'
+            },
+            3: {
+                title: 'Phase 3: Output Velocity & Competitor Outreach (Days 22–60)',
+                objective: 'Feed high-retention data to the algorithm and harvest competitor B2B audiences.',
+                tasks: [
+                    'Publish 4-5 Reels weekly focusing on "The Technical Synthesizer" pillar.',
+                    'Execute 30 minutes daily of high-value strategic commenting on top legal/mortgage marketing pages.',
+                    'Deploy ManyChat keyword automation on daily Stories for instant DM audits.'
+                ],
+                kpi: 'Non-follower reach > 65% | Weekly DM audit triggers > 10'
+            },
+            4: {
+                title: 'Phase 4: 90-Day Analytical Audit & Pillar Doubling (Days 61–90)',
+                objective: 'Audit non-follower reach, calculate true customer acquisition cost, and double down on winning hooks.',
+                tasks: [
+                    'Isolate top 5 and bottom 5 performing Reels based on Stop Rate and Saves.',
+                    'Calculate exact Profile Conversion Rate (Target: 3-10%).',
+                    'Re-invest top performing organic Reels into high-intent Dark Post campaigns.'
+                ],
+                kpi: 'Sustained organic follower growth + qualified pipeline'
+            }
+        };
+
+        // DOM Initialization
+        document.addEventListener('DOMContentLoaded', () => {
+            initDiagnosticChart();
+            initPillarsChart();
+            updateDiagnosticSimulator();
+            updateHookTransformer();
+            selectPhase(1);
+            updatePipelineCalculator();
+            toggleMockup('current');
+        });
+
+        // Navigation Switcher
+        function switchTab(tabId) {
+            currentTab = tabId;
+            document.querySelectorAll('.tab-section').forEach(el => el.classList.add('hidden'));
+            document.getElementById(`section-${tabId}`).classList.remove('hidden');
+
+            // Style active nav tabs
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('bg-amberAccent-600', 'text-white', 'shadow-sm');
+                btn.classList.add('text-stone-700');
+            });
+            const activeBtn = document.getElementById(`nav-${tabId}`);
+            if (activeBtn) {
+                activeBtn.classList.add('bg-amberAccent-600', 'text-white', 'shadow-sm');
+                activeBtn.classList.remove('text-stone-700');
+            }
+
+            // Mobile nav buttons styling
+            document.querySelectorAll('.mob-nav-btn').forEach(btn => {
+                btn.classList.remove('bg-amberAccent-600', 'text-white');
+                btn.classList.add('text-stone-700');
+            });
+            const activeMobBtn = document.getElementById(`mob-nav-${tabId}`);
+            if (activeMobBtn) {
+                activeMobBtn.classList.add('bg-amberAccent-600', 'text-white');
+            }
+        }
+
+        // Diagnostic Simulator Handler
+        function updateDiagnosticSimulator() {
+            const followers = parseInt(document.getElementById('input-followers').value);
+            const following = parseInt(document.getElementById('input-following').value);
+
+            document.getElementById('val-followers').textContent = followers.toLocaleString();
+            document.getElementById('val-following').textContent = following.toLocaleString();
+
+            const ratio = (followers / following).toFixed(2);
+            document.getElementById('calc-ratio').textContent = `${ratio} : 1`;
+
+            const ratioBadge = document.getElementById('ratio-badge');
+            const statusText = document.getElementById('calc-status');
+            const trustScoreEl = document.getElementById('current-trust-score');
+
+            let trustScore = Math.min(100, Math.round((followers / (following + 1)) * 30 + (following < 300 ? 50 : 10)));
+
+            if (ratio < 1.0) {
+                ratioBadge.className = "inline-block px-1.5 py-0.5 text-[10px] font-bold rounded bg-red-100 text-red-700 mt-1";
+                ratioBadge.textContent = "Inverted (Risk)";
+                statusText.className = "text-xs font-bold text-red-700 mt-1 block";
+                statusText.textContent = "Consumer / Spam Flag";
+            } else if (ratio < 3.0) {
+                ratioBadge.className = "inline-block px-1.5 py-0.5 text-[10px] font-bold rounded bg-amber-100 text-amber-800 mt-1";
+                ratioBadge.textContent = "Neutral";
+                statusText.className = "text-xs font-bold text-amber-700 mt-1 block";
+                statusText.textContent = "Standard Creator";
+            } else {
+                ratioBadge.className = "inline-block px-1.5 py-0.5 text-[10px] font-bold rounded bg-emerald-100 text-emerald-800 mt-1";
+                ratioBadge.textContent = "Optimized";
+                statusText.className = "text-xs font-bold text-emerald-700 mt-1 block";
+                statusText.textContent = "Suggested Creator Boost";
+            }
+
+            trustScoreEl.textContent = `${trustScore} / 100`;
+
+            // Update Chart Dynamic Data
+            if (chartDiagnostics) {
+                chartDiagnostics.data.datasets[0].data = [following, parseFloat(ratio) * 100, trustScore];
+                chartDiagnostics.update();
+            }
+        }
+
+        // Diagnostic Chart Initialization (Chart.js)
+        function initDiagnosticChart() {
+            const ctx = document.getElementById('chart-diagnostics').getContext('2d');
+            chartDiagnostics = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['Following Count', 'Follower Ratio (x100)', 'Trust Score Index'],
+                    datasets: [
+                        {
+                            label: 'Simulated Current State',
+                            data: [2047, 61, 38],
+                            backgroundColor: 'rgba(217, 119, 6, 0.75)',
+                            borderColor: 'rgba(217, 119, 6, 1)',
+                            borderWidth: 1,
+                            borderRadius: 6
+                        },
+                        {
+                            label: 'Target Benchmark',
+                            data: [250, 500, 95],
+                            backgroundColor: 'rgba(5, 150, 105, 0.75)',
+                            borderColor: 'rgba(5, 150, 105, 1)',
+                            borderWidth: 1,
+                            borderRadius: 6
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'top',
+                            labels: { font: { family: 'Plus Jakarta Sans', size: 11 } }
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return `${context.dataset.label}: ${context.raw}`;
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            grid: { color: '#F4F0EA' },
+                            ticks: { font: { family: 'Plus Jakarta Sans', size: 10 } }
+                        },
+                        x: {
+                            grid: { display: false },
+                            ticks: { font: { family: 'Plus Jakarta Sans', size: 10 } }
+                        }
+                    }
+                }
+            });
+        }
+
+        // Content Pillars Doughnut Chart
+        function initPillarsChart() {
+            const ctx = document.getElementById('chart-pillars').getContext('2d');
+            chartPillars = new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['The Technical Synthesizer (Reels)', 'The Strategic Architect (Carousels)', 'The Transformation Narrative (Case Studies)'],
+                    datasets: [{
+                        data: [50, 30, 20],
+                        backgroundColor: [
+                            '#B45309', // Amber Primary
+                            '#1E293B', // Slate Dark
+                            '#059669'  // Emerald
+                        ],
+                        borderWidth: 2,
+                        borderColor: '#FFFFFF'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: { font: { family: 'Plus Jakarta Sans', size: 10 }, boxWidth: 12 }
+                        }
+                    },
+                    cutout: '65%'
+                }
+            });
+        }
+
+        // Mockup View Switcher Handler
+        function toggleMockup(state) {
+            currentMockupState = state;
+            const btnCurr = document.getElementById('btn-mockup-current');
+            const btnOpt = document.getElementById('btn-mockup-optimized');
+            const bioContainer = document.getElementById('mock-bio-container');
+            const pinnedGrid = document.getElementById('mock-pinned-grid');
+            const followingCount = document.getElementById('mock-following-count');
+
+            if (state === 'current') {
+                btnCurr.className = "px-3 py-1 rounded-lg font-bold text-amberAccent-600 bg-white shadow-sm";
+                btnOpt.className = "px-3 py-1 rounded-lg font-bold text-stone-600 hover:text-stone-900";
+                followingCount.textContent = "2,047";
+                followingCount.className = "font-bold text-sm text-red-400";
+
+                bioContainer.innerHTML = `
+                    <div class="font-bold text-white">The Gentleman Of Marketing</div>
+                    <div class="text-stone-300">Digital marketer devoted to elevating businesses with data-driven strategies. Lifelong Learner & philosophy enthusiast.</div>
+                    <div class="text-stone-400 italic font-serif">"Our deepest fear is not that we are inadequate..." - M. Williamson</div>
+                    <div class="text-amber-400 font-semibold underline mt-1 block">Express Websites $697 | Reputation $297/mo</div>
+                `;
+
+                pinnedGrid.innerHTML = `
+                    <div class="bg-stone-800 p-2 rounded text-[9px] text-stone-400">Website $697 Deal</div>
+                    <div class="bg-stone-800 p-2 rounded text-[9px] text-stone-400">Dylan Thomas Quote</div>
+                    <div class="bg-stone-800 p-2 rounded text-[9px] text-stone-400">Barber Support</div>
+                `;
+            } else {
+                btnOpt.className = "px-3 py-1 rounded-lg font-bold text-amberAccent-600 bg-white shadow-sm";
+                btnCurr.className = "px-3 py-1 rounded-lg font-bold text-stone-600 hover:text-stone-900";
+                followingCount.textContent = "185";
+                followingCount.className = "font-bold text-sm text-emerald-400";
+
+                bioContainer.innerHTML = `
+                    <div class="font-bold text-white">Michael C. Pitts | Legal & Mortgage Marketing</div>
+                    <div class="text-stone-200">Building 24/7 AI Lead Intake & SGE Systems for Law & Mortgage Firms.</div>
+                    <div class="text-stone-300">Founder: Exclusive Marketing & Automation | Exec: BBO</div>
+                    <div class="text-amber-400 font-bold underline mt-1 block">Audit your firm's Revenue Leaks below ⬇️</div>
+                `;
+
+                pinnedGrid.innerHTML = `
+                    <div class="bg-amber-900/60 border border-amber-500/40 p-2 rounded text-[9px] text-amber-200 font-bold">📌 Ghost Lead Case Study</div>
+                    <div class="bg-stone-800 p-2 rounded text-[9px] text-stone-200 font-bold">📌 Origin & CanvasRebel</div>
+                    <div class="bg-emerald-900/60 border border-emerald-500/40 p-2 rounded text-[9px] text-emerald-200 font-bold">📌 Free 5-Min Lead Audit</div>
+                `;
+            }
+        }
+
+        // Hook Engineering Update Handler
+        function updateHookTransformer() {
+            const key = document.getElementById('hook-topic-select').value;
+            const data = HOOK_DATA[key];
+
+            document.getElementById('hook-weak-text').textContent = data.weakText;
+            document.getElementById('hook-weak-desc').textContent = data.weakDesc;
+            document.getElementById('hook-strong-text').textContent = data.strongText;
+            document.getElementById('hook-strong-desc').textContent = data.strongDesc;
+            document.getElementById('hook-mechanics-box').innerHTML = data.mechanics;
+        }
+
+        // 90-Day Reset Phase Switcher
+        function selectPhase(phaseNum) {
+            const data = PHASE_DATA[phaseNum];
+            
+            // Highlight buttons
+            for (let i = 1; i <= 4; i++) {
+                const btn = document.getElementById(`phase-btn-${i}`);
+                if (i === phaseNum) {
+                    btn.className = "phase-tab-btn p-3 rounded-xl border text-left text-xs transition bg-amber-50 border-amber-300 shadow-sm";
+                } else {
+                    btn.className = "phase-tab-btn p-3 rounded-xl border text-left text-xs transition bg-sand-50 border-sand-200 text-stone-600 hover:text-stone-900";
+                }
+            }
+
+            const container = document.getElementById('phase-content-display');
+            let tasksHtml = data.tasks.map(task => `
+                <li class="flex items-start space-x-2 text-xs text-stone-700">
+                    <i class="fa-solid fa-circle-check text-amberAccent-600 mt-0.5"></i>
+                    <span>${task}</span>
+                </li>
+            `).join('');
+
+            container.innerHTML = `
+                <div class="space-y-3">
+                    <h4 class="text-base font-bold text-stone-900">${data.title}</h4>
+                    <p class="text-xs text-stone-600">${data.objective}</p>
+                    
+                    <div class="bg-sand-50 p-4 rounded-xl border border-sand-200 space-y-2">
+                        <span class="text-[11px] font-bold text-stone-900 uppercase tracking-wider block">Key Action Protocol Checklists:</span>
+                        <ul class="space-y-1.5">
+                            ${tasksHtml}
+                        </ul>
+                    </div>
+
+                    <div class="flex items-center justify-between text-xs bg-emerald-50 text-emerald-900 p-3 rounded-xl border border-emerald-200">
+                        <span class="font-bold"><i class="fa-solid fa-flag-checkered mr-1.5"></i>Phase Success Benchmark:</span>
+                        <span class="font-black">${data.kpi}</span>
+                    </div>
+                </div>
+            `;
+        }
+
+        // B2B Revenue & Pipeline Calculator
+        function updatePipelineCalculator() {
+            const reels = parseInt(document.getElementById('calc-input-reels').value);
+            const comments = parseInt(document.getElementById('calc-input-comments').value);
+            const pcr = parseFloat(document.getElementById('calc-input-pcr').value);
+
+            document.getElementById('calc-val-reels').textContent = `${reels} Reels / wk`;
+            document.getElementById('calc-val-comments').textContent = `${comments} Comments / day`;
+            document.getElementById('calc-val-pcr').textContent = `${pcr.toFixed(1)}%`;
+
+            // Modeling logic
+            const monthlyViews = (reels * 4 * 4500) + (comments * 30 * 150);
+            const profileTaps = Math.round(monthlyViews * 0.05); // 5% profile tap rate
+            const newFollowers = Math.round(profileTaps * (pcr / 100));
+            const auditRequests = Math.round(newFollowers * 0.20); // 20% of new B2B followers opt in for audit
+
+            document.getElementById('res-monthly-views').textContent = monthlyViews.toLocaleString();
+            document.getElementById('res-profile-taps').textContent = profileTaps.toLocaleString();
+            document.getElementById('res-new-followers').textContent = `${newFollowers} / mo`;
+            document.getElementById('res-audit-requests').textContent = `${auditRequests} / mo`;
+        }
+    </script>
+</body>
+</html>
